@@ -53,10 +53,12 @@ func main() {
 	fmt.Println("👉 Abre http://localhost:8080/  →  el iframe del detalle dispara /e/")
 	fmt.Println("👉 Los logs de cada /e/ aparecerán aquí abajo (200 = ✅, 403 = ❌)")
 	fmt.Println()
-
-	if err := http.ListenAndServe(port, mux); err != nil {
-		log.Fatalf("Error: %v", err)
+	
+srvPort := os.Getenv("PORT")
+	if srvPort == "" {
+		srvPort = strings.TrimPrefix(port, ":")
 	}
+	log.Fatal(http.ListenAndServe(":"+srvPort, mux))
 }
 
 // ------- static -------
